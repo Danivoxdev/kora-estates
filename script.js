@@ -656,6 +656,10 @@ backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smo
 
 const initialProperty = new URL(window.location.href).searchParams.get("property");
 if (initialProperty) openProperty(initialProperty, false);
+const siteHeader = $(".site-header");
+const syncHeader = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+window.addEventListener("scroll", syncHeader, { passive: true });
+syncHeader();
 
 /* =========================================================
    IMAGE FOLDER MAP (create these next to index.html)
